@@ -13,25 +13,11 @@ exports.main = async (event, context) => {
   const openid = cloud.getWXContext().OPENID;
 
   try {
-    // 获取用户信息
-    const userResult = await db.collection('users').where({
-      openid: openid
-    }).get();
-
-    if (!userResult.data || userResult.data.length === 0) {
-      return {
-        success: false,
-        message: '用户不存在'
-      };
-    }
-
-    const userId = userResult.data[0]._id;
-
-    // 获取下载记录
+    // 获取下载记录（直接使用 openid 查询，因为 download_logs 中存储的是 openid）
     const skip = (page - 1) * pageSize;
     const logsResult = await db.collection('download_logs')
       .where({
-        userId: userId
+        openid: openid
       })
       .orderBy('createTime', 'desc')
       .skip(skip)
@@ -42,7 +28,7 @@ exports.main = async (event, context) => {
     const logs = logsResult.data;
     if (logs.length > 0) {
       const resourceIds = logs.map(log => log.resourceId);
-      
+
       const resourcesResult = await db.collection('resources')
         .where({
           _id: db.command.in(resourceIds)

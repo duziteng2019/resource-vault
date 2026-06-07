@@ -1,6 +1,6 @@
 {
   "miniprogramRoot": "./",
-  "appid": "YOUR_APPID",
+  "appid": "wx8ee7eb7942a11cec",
   "projectname": "resource-miniapp",
   "description": "资源下载小程序 - 观看广告获取下载次数",
   "setting": {

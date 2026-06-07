@@ -2,7 +2,7 @@ const sharp = require('sharp');
 const fs = require('fs');
 const path = require('path');
 
-const imagesDir = path.join(__dirname, 'miniprogram', 'images');
+const imagesDir = path.join(__dirname, '..', 'miniprogram', 'images');
 
 function svgToPng(svgContent, size) {
   const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${svgContent}</svg>`;

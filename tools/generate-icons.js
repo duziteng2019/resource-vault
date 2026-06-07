@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
-const imagesDir = path.join(__dirname, 'miniprogram', 'images');
+const imagesDir = path.join(__dirname, '..', 'miniprogram', 'images');
 
 // 确保目录存在
 if (!fs.existsSync(imagesDir)) {

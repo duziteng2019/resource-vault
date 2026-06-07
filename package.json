@@ -1,12 +1,18 @@
 {
-  "desc": "关于本文件的更多信息，请参考文档 https://developers.weixin.qq.com/miniprogram/dev/framework/sitemap.html",
-  "rules": [
-    {
-      "action": "allow",
-      "page": "*"
-    }
-  ],
+  "name": "resource-miniapp",
+  "version": "1.0.0",
+  "description": "资源下载小程序 - 观看广告获取下载次数",
+  "private": true,
   "dependencies": {
     "sharp": "^0.34.5"
+  },
+  "scripts": {
+    "generate-icons": "node tools/generate-icons.js",
+    "generate-icons-svg": "node tools/generate-icons-svg.js",
+    "generate-missing-icons": "node tools/generate-missing-icons.js",
+    "generate-missing-icons-2": "node tools/generate-missing-icons-2.js"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
